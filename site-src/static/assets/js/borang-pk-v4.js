@@ -29,6 +29,7 @@
     var g = root.querySelector('[data-group]');
     g.href = cfg.groupUrl;
     g.textContent = 'Sertai WhatsApp Group program';
+    root.querySelector('[data-group-note]').hidden = false;
   }
 
   root.querySelector('[data-copy]').addEventListener('click', function (e) {
@@ -47,11 +48,12 @@
     var wa = String(d.get('wa') || '').trim();
     var pakej = String(d.get('pakej') || '');
     var pasangan = String(d.get('pasangan') || '').trim();
+    var tajaan = d.get('tajaan') === '1';
     if (nama.length < 2) return fail(fDaftar, 'Sila isi nama penuh.', 'pk-nama');
     if (!okPhone(wa)) return fail(fDaftar, 'Sila semak nombor WhatsApp, contoh 012 345 6789.', 'pk-wa');
     if (pakej === 'Pasangan' && pasangan.length < 2) return fail(fDaftar, 'Sila isi nama pasangan.', 'pk-pasangan');
     busy(fDaftar, true, 'Menghantar...');
-    send({ action: 'daftar', nama: nama, wa: wa, pakej: pakej, pasangan: pasangan, laman: String(d.get('laman') || '') })
+    send({ action: 'daftar', nama: nama, wa: wa, pakej: pakej, pasangan: pasangan, tajaan: tajaan, laman: String(d.get('laman') || '') })
       .then(function (r) {
         if (!r.ok) throw new Error(r.error === 'input' ? 'Sila semak maklumat anda dan cuba lagi.' : '');
         state = { ref: r.ref, key: r.key, jumlah: r.jumlah };
@@ -111,6 +113,8 @@
     var on = fDaftar.querySelector('input[name="pakej"]:checked').value === 'Pasangan';
     pasBox.hidden = !on;
     pasInput.required = on;
+    var total = (on ? 150 : 100) + (fDaftar.querySelector('input[name="tajaan"]').checked ? 100 : 0);
+    root.querySelector('[data-total]').textContent = 'RM' + total;
   }
   function okPhone(s) {
     var d = s.replace(/\D/g, '');

@@ -12,6 +12,7 @@
         <div><dt>Waktu</dt><dd>Akan dimaklumkan</dd></div>
         <div><dt>Secara</dt><dd>Google Meet (dalam talian)</dd></div>
         <div><dt>Sumbangan</dt><dd>RM100 seorang, RM150 pasangan suami isteri. Disalurkan sebagai sedekah kepada anak-anak yatim.</dd></div>
+        <div><dt>Pertanyaan</dt><dd>Hubungi Aiman di <a href="https://wa.me/60137030155" target="_blank" rel="noopener">013-703 0155</a> (WhatsApp)</dd></div>
       </dl>
     </section>
 
@@ -39,6 +40,10 @@
           <input id="pk-pasangan" name="pasangan" type="text" maxlength="80">
           <p class="pk-hint">Satu nombor WhatsApp sudah cukup untuk berdua.</p>
         </div>
+        <div class="pk-field">
+          <label class="pk-choice pk-extra"><input type="checkbox" name="tajaan" value="1"><span><b>Taja seorang peserta<small>Pilihan. Bantu seorang lagi menyertai program ini.</small></b><em>+RM100</em></span></label>
+        </div>
+        <p class="pk-total" aria-live="polite">Jumlah sumbangan <b data-total>RM100</b></p>
         <div class="pk-trap" aria-hidden="true"><label for="pk-laman">Laman web</label><input id="pk-laman" name="laman" type="text" tabindex="-1" autocomplete="off"></div>
         <p class="pk-error" role="alert" hidden></p>
         <button class="btn btn-primary pk-go" type="submit">Daftar dan teruskan ke bayaran</button>
@@ -73,10 +78,11 @@
         <h2 tabindex="-1">Terima kasih</h2>
         <p class="pk-ok">Resit untuk <b data-ref></b> telah diterima. Pihak kami akan menyemak bayaran anda.</p>
         <p>Link Google Meet dan waktu program akan dimaklumkan melalui WhatsApp.</p>
+        <p class="pk-hint pk-group-note" data-group-note hidden>Admin akan meluluskan permintaan anda untuk menyertai group.</p>
         <div class="actions"><a class="btn btn-primary" data-group target="_blank" rel="noopener" href="https://wa.me/60137030155">Hubungi kami di WhatsApp</a></div>
         <p class="pk-hint"><button class="pk-link" type="button" data-again>Hantar resit lain</button></p>
       </div>
     </div>
   </div>
 </section>
-<script src="/assets/js/borang-pk-v3.js" defer></script>
+<script src="/assets/js/borang-pk-v4.js" defer></script>

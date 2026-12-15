@@ -2,7 +2,8 @@
   Borang Program Khas (21 Dis 2026): the Google Apps Script behind dzikirassalam.com/borang-program-khas/.
 
   It runs in Aiman's own Google account as a web app ("Execute as: Me", "Who has access: Anyone"):
-    - action "daftar": checks the form, adds one row to the master list Sheet ("Senarai" tab), returns
+    - action "daftar": checks the form (Seorang RM100 or Pasangan RM150, plus an optional RM100 "Tajaan"
+      seat for someone else), adds one row to the master list Sheet ("Senarai" tab), returns
       the reference (PK-001) and a key that lets this browser upload a receipt to that row only.
     - action "resit": checks the key, saves the receipt into the "Resit Bayaran" Drive folder and
       marks the row "Slip dihantar" with a link to the file.
@@ -15,10 +16,11 @@ const SHEET_ID = '1jZf7lbK6M_0J5seWn3KLcLerP7Hxxsp079jIl6_TvgQ';
 const RESIT_FOLDER_ID = '1gjpPafcR22z1pZOlKLkxVw39_j4Gb_dF';
 const TAB = 'Senarai';
 const PRICES = { Seorang: 100, Pasangan: 150 };
+const TAJAAN = 100; // optional: sponsor one more seat
 const MAX_BYTES = 8 * 1024 * 1024;
 const TYPES = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/heic': 'heic', 'image/heif': 'heif', 'application/pdf': 'pdf' };
 // Columns in "Senarai" (1-based)
-const C = { REF: 1, MASA: 2, NAMA: 3, WA: 4, PAKEJ: 5, PASANGAN: 6, JUMLAH: 7, STATUS: 8, MASA_RESIT: 9, RESIT: 10 };
+const C = { REF: 1, MASA: 2, NAMA: 3, WA: 4, PAKEJ: 5, PASANGAN: 6, TAJAAN: 7, JUMLAH: 8, STATUS: 9, MASA_RESIT: 10, RESIT: 11 };
 
 function doGet() {
   return out({ ok: true });
@@ -43,6 +45,8 @@ function daftar(b) {
   const pakej = b.pakej === 'Pasangan' ? 'Pasangan' : b.pakej === 'Seorang' ? 'Seorang' : null;
   const pasangan = pakej === 'Pasangan' ? clean(b.pasangan, 80) : '';
   const tel = phone(b.wa);
+  const tajaan = b.tajaan === true;
+  const jumlah = (PRICES[pakej] || 0) + (tajaan ? TAJAAN : 0);
   if (nama.length < 2 || !tel || !pakej || (pakej === 'Pasangan' && pasangan.length < 2)) return { ok: false, error: 'input' };
 
   const lock = LockService.getScriptLock();
@@ -54,18 +58,17 @@ function daftar(b) {
     if (found) {
       const status = String(found.values[C.STATUS - 1]);
       if (status === 'Belum bayar') {
-        sh.getRange(found.row, C.NAMA, 1, 4).setValues([[safe(nama), "'" + tel, pakej, safe(pasangan)]]);
-        sh.getRange(found.row, C.JUMLAH).setValue(PRICES[pakej]);
+        sh.getRange(found.row, C.NAMA, 1, 6).setValues([[safe(nama), "'" + tel, pakej, safe(pasangan), tajaan ? 'Ya' : '', jumlah]]);
       }
       const ref = String(found.values[C.REF - 1]);
-      return { ok: true, ref: ref, key: keyFor(ref), jumlah: status === 'Belum bayar' ? PRICES[pakej] : found.values[C.JUMLAH - 1], status: status };
+      return { ok: true, ref: ref, key: keyFor(ref), jumlah: status === 'Belum bayar' ? jumlah : found.values[C.JUMLAH - 1], status: status };
     }
     const props = PropertiesService.getScriptProperties();
     const n = Number(props.getProperty('next') || '1');
     props.setProperty('next', String(n + 1));
     const ref = 'PK-' + String(n).padStart(3, '0');
-    sh.appendRow([ref, new Date(), safe(nama), "'" + tel, pakej, safe(pasangan), PRICES[pakej], 'Belum bayar', '', '', '', '']);
-    return { ok: true, ref: ref, key: keyFor(ref), jumlah: PRICES[pakej], status: 'Belum bayar' };
+    sh.appendRow([ref, new Date(), safe(nama), "'" + tel, pakej, safe(pasangan), tajaan ? 'Ya' : '', jumlah, 'Belum bayar', '', '', '', '']);
+    return { ok: true, ref: ref, key: keyFor(ref), jumlah: jumlah, status: 'Belum bayar' };
   } finally {
     lock.releaseLock();
   }
