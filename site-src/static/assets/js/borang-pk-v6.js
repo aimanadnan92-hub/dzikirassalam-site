@@ -28,7 +28,7 @@
   if (cfg.groupUrl) {
     var g = root.querySelector('[data-group]');
     g.href = cfg.groupUrl;
-    g.textContent = 'Sertai WhatsApp Group program';
+    g.querySelector('[data-group-text]').textContent = 'Sertai WhatsApp Group program';
     root.querySelector('[data-group-note]').hidden = false;
   }
 
