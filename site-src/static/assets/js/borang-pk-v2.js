@@ -92,7 +92,7 @@
     fail(fDaftar, 'Pendaftaran belum dibuka. Sila cuba sebentar lagi.');
     fDaftar.querySelector('.pk-go').disabled = true;
   } else if (state.ref && state.key) {
-    show(state.sent ? 'siap' : 'bayar', true);
+    show(state.sent ? 'siap' : 'bayar'); // back again: take them straight to their step, past the poster
   }
 
   // ---- helpers ----
