@@ -644,7 +644,7 @@ html:not([data-live="live"]) .when-live, html[data-live="live"] .when-off { disp
 
 /* Borang Program Khas (/borang-program-khas/): register, pay by transfer or QR, send the receipt. */
 .pk .wrap { display: grid; gap: 28px; }
-.pk-poster { width: 100%; height: auto; border-radius: var(--r-lg); box-shadow: 0 1px 0 var(--line), 0 12px 32px rgba(33, 28, 24, .10); }
+.pk-poster { width: 100%; max-width: 480px; justify-self: center; height: auto; border-radius: var(--r-lg); box-shadow: 0 1px 0 var(--line), 0 12px 32px rgba(33, 28, 24, .10); }
 .pk-facts { display: grid; gap: 10px; margin: 0; }
 .pk-facts div, .pk-bank div { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: 12px; }
 .pk-facts dt, .pk-bank dt { color: var(--muted); font: 600 .875rem/1.5 var(--font-ui); }
