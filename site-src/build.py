@@ -404,6 +404,14 @@ def page(meta, body, body_src=''):
     index_meta = ('<meta name="robots" content="noindex">' if noindex else
                   f'<link rel="canonical" href="{DOMAIN}{path}">\n<meta property="og:url" content="{DOMAIN}{path}">')
     jsonld = JSONLD if home else ('' if noindex else breadcrumb_jsonld(path, body_src))
+    # "bare" pages (a single form) skip the site header, footer and dock: just the seal and name on top.
+    if meta.get('bare'):
+        chrome_top = ('<header class="bare-top"><a href="/" class="bare-brand">'
+                      '<img src="/assets/img/seal-160.webp" width="40" height="40" alt="">'
+                      '<span>Majelis Dzikir As-Salam</span></a></header>')
+        chrome_bottom = ''
+    else:
+        chrome_top, chrome_bottom = header(meta.get('nav', '')), footer() + '\n' + dock()
     verify = ''.join(f'<meta name="{n}" content="{v}">\n' for n, v in (('google-site-verification', GOOGLE_SITE_VERIFICATION), ('msvalidate.01', BING_SITE_VERIFICATION), ('facebook-domain-verification', FACEBOOK_DOMAIN_VERIFICATION)) if v and home)
     return f'''<!doctype html>
 <html lang="ms" data-lang="ms">
@@ -443,12 +451,11 @@ def page(meta, body, body_src=''):
 <body data-page="{meta.get('nav', '')}">
 <a class="skip" href="#kandungan">{bi("Terus ke kandungan", "Skip to content")}</a>
 {ICONS}
-{header(meta.get('nav', ''))}
+{chrome_top}
 <main id="kandungan">
 {body}
 </main>
-{footer()}
-{dock()}
+{chrome_bottom}
 <script src="/assets/js/site.js?v={ASSET_V['js']}" defer></script>
 </body>
 </html>

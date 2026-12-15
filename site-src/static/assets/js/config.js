@@ -39,10 +39,10 @@ window.ASSALAM_CONFIG = {
   // shown to people paying, so they are public by design. groupUrl: the programme's WhatsApp Group,
   // or null to show a "Hubungi kami" button instead.
   programKhas: {
-    endpoint: null,
-    bankName: "",
-    accountName: "",
-    accountNumber: "",
+    endpoint: "https://script.google.com/macros/s/AKfycbw2Uhsor3lQT0Bo5FmCM4ohpkaL3mQsCo-CGe-MfmXWKgi4cNJN-wZx3w9H_TpVSg/exec",
+    bankName: "Maybank",
+    accountName: "DZIKIR ASSALAM WORLDWIDE",
+    accountNumber: "5570 3665 0410",
     qrImage: null,
     groupUrl: null
   }
