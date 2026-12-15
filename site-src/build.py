@@ -346,7 +346,8 @@ BOOT_SCRIPTS = [
 ANALYTICS_SCRIPT_HOST = 'https://pulse.ahader.cloud'  # self-hosted Umami on the AHADER Coolify server
 ANALYTICS_CONNECT_HOSTS = ['https://pulse.ahader.cloud']
 # If config.js gets a tiktokLive.endpoint or checkout.endpoint, add that origin here or the browser blocks the call.
-EXTRA_CONNECT_HOSTS = []
+# Borang Program Khas posts to a Google Apps Script web app, which answers from googleusercontent.
+EXTRA_CONNECT_HOSTS = ['https://script.google.com', 'https://script.googleusercontent.com']
 
 
 def sha256(text):

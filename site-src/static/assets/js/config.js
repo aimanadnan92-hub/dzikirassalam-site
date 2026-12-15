@@ -32,5 +32,18 @@ window.ASSALAM_CONFIG = {
   checkout: {
     mode: "whatsapp",
     endpoint: null
+  },
+
+  // Borang Program Khas (/borang-program-khas/), 21 Dis 2026. endpoint is the Google Apps Script web
+  // app URL (docs/borang-program-khas/); while null the form stays closed. The bank details and QR are
+  // shown to people paying, so they are public by design. groupUrl: the programme's WhatsApp Group,
+  // or null to show a "Hubungi kami" button instead.
+  programKhas: {
+    endpoint: null,
+    bankName: "",
+    accountName: "",
+    accountNumber: "",
+    qrImage: null,
+    groupUrl: null
   }
 };
