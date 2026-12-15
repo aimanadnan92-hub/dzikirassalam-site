@@ -42,12 +42,13 @@ run('git push origin main');
 step('5/7 Deploy on Coolify');
 if (!existsSync(TOKEN_FILE)) fail(`Coolify token file not found at ${TOKEN_FILE} (set COOLIFY_TOKEN_FILE)`);
 const token = readFileSync(TOKEN_FILE, 'utf8').trim();
-const api = async (path) => {
-  const r = await fetch(COOLIFY + path, { headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' } });
+const api = async (path, method = 'GET') => {
+  const r = await fetch(COOLIFY + path, { method, headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' } });
   if (!r.ok) fail(`Coolify API ${path.split('?')[0]} answered ${r.status}`);
   return r.json();
 };
-const started = await api(`/deploy?uuid=${APP_UUID}&force=false`);
+// Coolify 4.7 takes a deploy only as POST (GET now answers 405).
+const started = await api(`/deploy?uuid=${APP_UUID}&force=false`, 'POST');
 const dep = started.deployments?.[0]?.deployment_uuid;
 if (!dep) fail(`Coolify did not start a deployment: ${JSON.stringify(started)}`);
 console.log('deployment', dep);
