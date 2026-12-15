@@ -734,3 +734,13 @@ html:not([data-live="live"]) .when-live, html[data-live="live"] .when-off { disp
 .pk-done .pk-group-note { color: var(--ink); font-weight: 500; }
 .pk-done .actions { margin: 0 0 12px; }
 .pk-again { width: 100%; }
+/* Butiran folds away (closed by default) so the form sits right under the poster. */
+details.pk-about { display: block; padding: 0; border: 1px solid var(--line, #e7dcc4); border-radius: var(--r); background: #fff; }
+details.pk-about > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 0 18px; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
+details.pk-about > summary::-webkit-details-marker { display: none; }
+details.pk-about > summary h2 { font-size: 1.25rem; }
+details.pk-about > summary svg { width: 22px; height: 22px; flex: none; color: var(--gold-t); transition: transform .25s cubic-bezier(.2,.8,.2,1); }
+details.pk-about[open] > summary svg { transform: rotate(180deg); }
+details.pk-about > summary:focus-visible { outline: 2px solid var(--gold-edge); outline-offset: 2px; border-radius: var(--r); }
+details.pk-about .pk-facts { margin: 0; padding: 0 18px 18px; }
+@media (prefers-reduced-motion: reduce) { details.pk-about > summary svg { transition: none; } }

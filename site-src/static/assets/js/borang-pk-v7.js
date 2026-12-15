@@ -9,6 +9,9 @@
   var SAVE = 'assalam-pk-21dis';
   var MAX = 8 * 1024 * 1024;
   var state = load() || {};
+  var pending = null; // the sign-up request while it is still on its way
+  var upload = null;  // the receipt upload, started as soon as a file is chosen
+  var warmedAt = 0;
 
   var fDaftar = document.getElementById('pk-daftar');
   var fBayar = document.getElementById('pk-bayar');
@@ -54,6 +57,7 @@
     root.querySelector('[data-file-hint]').textContent = f ? 'Tekan untuk tukar fail' : 'Tangkap layar resit dari aplikasi bank pun boleh';
     root.querySelector('.pk-file').classList.toggle('has-file', !!f);
     clearErrors(fBayar);
+    upload = f ? startUpload(f) : null;
   });
 
   fDaftar.addEventListener('change', syncPasangan);
@@ -77,32 +81,38 @@
     if (nama.length < 2) return fail(fDaftar, 'Sila isi nama penuh.', 'pk-nama');
     if (!okPhone(wa)) return fail(fDaftar, 'Sila semak nombor WhatsApp, contoh 012 345 6789.', 'pk-wa');
     if (pakej === 'Pasangan' && pasangan.length < 2) return fail(fDaftar, 'Sila isi nama pasangan.', 'pk-pasangan');
-    busy(fDaftar, true, 'Menghantar...');
-    send({ action: 'daftar', nama: nama, wa: wa, pakej: pakej, pasangan: pasangan, tajaan: tajaan, laman: String(d.get('laman') || '') })
+    // Payment details do not depend on the reply, so step 2 opens at once while the sign-up
+    // finishes in the background (Apps Script takes a few seconds). The reference fills in when it lands.
+    state = { jumlah: (pakej === 'Pasangan' ? 150 : 100) + (tajaan ? 100 : 0) };
+    show('bayar');
+    var p = pending = send({ action: 'daftar', nama: nama, wa: wa, pakej: pakej, pasangan: pasangan, tajaan: tajaan, laman: String(d.get('laman') || '') })
       .then(function (r) {
         if (!r.ok) throw new Error(r.error === 'input' ? 'Sila semak maklumat anda dan cuba lagi.' : '');
         state = { ref: r.ref, key: r.key, jumlah: r.jumlah };
         save();
-        show('bayar');
-      })
-      .catch(function (err) { fail(fDaftar, err.message || 'Tidak dapat menghantar. Semak internet anda dan cuba lagi.'); })
-      .then(function () { busy(fDaftar, false, 'Daftar dan teruskan ke bayaran'); });
+        if (pending === p) pending = null;
+        render();
+        return state;
+      });
+    p.catch(function (err) {
+      if (pending !== p) return;
+      pending = null;
+      upload = null;
+      state = {};
+      show('daftar');
+      fail(fDaftar, err.message || 'Tidak dapat menghantar. Semak internet anda dan cuba lagi.');
+    });
   });
 
   fBayar.addEventListener('submit', function (e) {
     e.preventDefault();
     var file = fileIn.files[0];
     if (!file) return fail(fBayar, 'Sila pilih gambar atau PDF resit.', 'pk-resit');
-    busy(fBayar, true, 'Memuat naik...');
-    prepare(file)
-      .then(function (f) {
-        if (f.size > MAX) throw new Error('Fail terlalu besar (had 8 MB). Cuba tangkap layar resit.');
-        return toBase64(f).then(function (b64) {
-          return send({ action: 'resit', ref: state.ref, key: state.key, type: f.type, data: b64 });
-        });
-      })
-      .then(function (r) {
-        if (!r.ok) throw new Error(r.error === 'type' ? 'Hanya gambar atau PDF diterima.' : r.error === 'size' ? 'Fail terlalu besar (had 8 MB).' : '');
+    busy(fBayar, true, 'Menghantar...');
+    // Usually already uploaded while they were looking for the button; if that try failed, go again.
+    if (!upload || upload.file !== file || upload.failed) upload = startUpload(file);
+    upload.promise
+      .then(function () {
         state.sent = true;
         save();
         show('siap');
@@ -113,9 +123,16 @@
 
   root.querySelector('[data-again]').addEventListener('click', function () {
     fileIn.value = '';
+    upload = null;
     fileIn.dispatchEvent(new Event('change'));
     show('bayar');
   });
+
+  // Wake the Apps Script up before it is needed: a cold start is most of the wait.
+  warm();
+  root.addEventListener('focusin', warm);
+  root.addEventListener('pointerdown', warm);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) warm(); });
 
   if (!cfg.endpoint) {
     fail(fDaftar, 'Pendaftaran belum dibuka. Sila cuba sebentar lagi.');
@@ -125,10 +142,41 @@
   }
 
   // ---- helpers ----
+  function render() {
+    setAll('[data-ref]', state.ref || '...');
+    setAll('[data-jumlah]', state.jumlah ? 'RM' + state.jumlah : '');
+  }
+  function warm() {
+    if (!cfg.endpoint || Date.now() - warmedAt < 180000) return;
+    warmedAt = Date.now();
+    fetch(cfg.endpoint, { mode: 'no-cors', cache: 'no-store' }).catch(function () {});
+  }
+  function startUpload(file) {
+    var hint = root.querySelector('[data-file-hint]');
+    var u = { file: file, failed: false };
+    hint.textContent = 'Sedang dimuat naik...';
+    u.promise = (pending || Promise.resolve(state))
+      .then(function () { return prepare(file); })
+      .then(function (f) {
+        if (f.size > MAX) throw new Error('Fail terlalu besar (had 8 MB). Cuba tangkap layar resit.');
+        return toBase64(f).then(function (b64) {
+          return send({ action: 'resit', ref: state.ref, key: state.key, type: f.type, data: b64 });
+        });
+      })
+      .then(function (r) {
+        if (!r.ok) throw new Error(r.error === 'type' ? 'Hanya gambar atau PDF diterima.' : r.error === 'size' ? 'Fail terlalu besar (had 8 MB).' : '');
+        if (upload === u) hint.textContent = 'Sedia. Tekan Hantar resit.';
+        return r;
+      });
+    u.promise.catch(function () {
+      u.failed = true;
+      if (upload === u) hint.textContent = 'Tekan untuk tukar fail';
+    });
+    return u;
+  }
   function show(step, quiet) {
     root.dataset.step = step;
-    setAll('[data-ref]', state.ref || '');
-    setAll('[data-jumlah]', state.jumlah ? 'RM' + state.jumlah : '');
+    render();
     Array.prototype.forEach.call(root.querySelectorAll('.pk-step'), function (el) { el.hidden = el.dataset.for !== step; });
     var h = root.querySelector('.pk-step[data-for="' + step + '"] h2');
     if (h) { h.focus({ preventScroll: true }); root.scrollIntoView({ behavior: quiet === 'jump' ? 'auto' : 'smooth', block: 'start' }); }
@@ -176,20 +224,20 @@
     return fetch(cfg.endpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), redirect: 'follow' })
       .then(function (r) { return r.json(); });
   }
-  // Photos are shrunk to a clear JPEG (long side 1800px) so uploads stay quick on mobile data.
+  // Photos are shrunk to a clear JPEG (long side 1600px) so uploads stay quick on mobile data.
   function prepare(file) {
     if (file.type === 'application/pdf' || !/^image\//.test(file.type)) return Promise.resolve(file);
     return new Promise(function (resolve) {
       var url = URL.createObjectURL(file);
       var img = new Image();
       img.onload = function () {
-        var s = Math.min(1, 1800 / Math.max(img.naturalWidth, img.naturalHeight));
+        var s = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
         var c = document.createElement('canvas');
         c.width = Math.round(img.naturalWidth * s);
         c.height = Math.round(img.naturalHeight * s);
         c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
         URL.revokeObjectURL(url);
-        c.toBlob(function (b) { resolve(b && b.size < file.size ? b : file); }, 'image/jpeg', 0.85);
+        c.toBlob(function (b) { resolve(b && b.size < file.size ? b : file); }, 'image/jpeg', 0.82);
       };
       img.onerror = function () { URL.revokeObjectURL(url); resolve(file); };
       img.src = url;

@@ -22,6 +22,7 @@ import json
 import os
 import re
 import shutil
+from html import escape as html_escape
 from urllib.parse import quote
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -398,6 +399,8 @@ def page(meta, body, body_src=''):
     desc = meta['description']
     home = path == '/'
     noindex = meta.get('noindex', False)
+    og_img = meta.get('og_image', '/assets/img/og-v8.jpg')
+    og_alt = html_escape(meta.get('og_alt', 'Pusat Rawatan As-Salam: Mencari Ketenangan atau Sedang Menghadapi Masalah Yang Berpanjangan?'))
     preload = ('<link rel="preload" href="/assets/fonts/gelasio-var.woff2" as="font" type="font/woff2" crossorigin>\n'
                '<link rel="preload" as="image" href="/assets/img/hero-doa-1376.webp" media="(min-width: 761px)">\n'
                '<link rel="preload" as="image" href="/assets/img/hero-doa-800.webp" media="(max-width: 760px)">') if meta.get('hero') else ''
@@ -429,11 +432,11 @@ def page(meta, body, body_src=''):
 <meta property="og:locale" content="ms_MY">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="{DOMAIN}/assets/img/og-v8.jpg">
+<meta property="og:image" content="{DOMAIN}{og_img}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Pusat Rawatan As-Salam: Mencari Ketenangan atau Sedang Menghadapi Masalah Yang Berpanjangan?">
-<meta name="twitter:image" content="{DOMAIN}/assets/img/og-v8.jpg">
+<meta property="og:image:alt" content="{og_alt}">
+<meta name="twitter:image" content="{DOMAIN}{og_img}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
