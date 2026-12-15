@@ -22,6 +22,7 @@
   if (cfg.qrImage) {
     var qr = root.querySelector('.pk-qr');
     qr.querySelector('img').src = cfg.qrImage;
+    qr.querySelector('[data-qr-save]').href = cfg.qrImage;
     qr.hidden = false;
   }
   if (cfg.groupUrl) {

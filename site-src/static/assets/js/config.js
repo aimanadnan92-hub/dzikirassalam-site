@@ -43,7 +43,7 @@ window.ASSALAM_CONFIG = {
     bankName: "Maybank",
     accountName: "DZIKIR ASSALAM WORLDWIDE",
     accountNumber: "5570 3665 0410",
-    qrImage: null,
-    groupUrl: null
+    qrImage: "/assets/img/duitnow-qr-dzikir-assalam-600.webp",
+    groupUrl: "https://chat.whatsapp.com/DZ0vZRGqbVi8PQrqXU05HF"
   }
 };

@@ -669,7 +669,9 @@ html:not([data-live="live"]) .when-live, html[data-live="live"] .when-off { disp
 .pk-pay { display: grid; gap: 14px; margin: 0 0 22px; padding: 18px; border-radius: var(--r); background: var(--sand); }
 .pk-amount { margin: 0; font: 600 1.125rem/1.3 var(--font-ui); color: var(--ink); }
 .pk-qr { display: grid; justify-items: center; gap: 8px; }
-.pk-qr img { width: min(240px, 100%); height: auto; background: #fff; border-radius: var(--r); padding: 8px; }
+.pk-qr img { width: min(260px, 100%); height: auto; border-radius: var(--r); }
+.pk-qr .pk-hint { text-align: center; }
+.pk-save { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; margin: 0; text-decoration: none; }
 .pk-bank { display: grid; gap: 8px; margin: 0; }
 .pk-copy, .pk-link { font: 600 .875rem/1 var(--font-ui); color: var(--gold-t); background: none; border: 1px solid var(--gold-edge); border-radius: 999px; padding: 6px 12px; margin-left: 6px; cursor: pointer; }
 .pk-link { border: 0; padding: 8px 0; margin: 0; text-decoration: underline; }
