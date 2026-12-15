@@ -35,10 +35,35 @@
   root.querySelector('[data-copy]').addEventListener('click', function (e) {
     var n = (cfg.accountNumber || '').replace(/\s/g, '');
     var b = e.currentTarget;
-    if (navigator.clipboard) navigator.clipboard.writeText(n).then(function () { b.textContent = 'Disalin'; setTimeout(function () { b.textContent = 'Salin'; }, 2000); });
+    var done = function () { b.textContent = 'Disalin'; setTimeout(function () { b.textContent = 'Salin'; }, 2000); };
+    // No clipboard (older browsers, plain http): select the number so a long-press copies it.
+    var pick = function () {
+      var r = document.createRange();
+      r.selectNodeContents(root.querySelector('[data-nombor]'));
+      var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(n).then(done, pick);
+    else pick();
+  });
+
+  // The chosen receipt shows by name, so people can see it took.
+  var fileIn = document.getElementById('pk-resit');
+  fileIn.addEventListener('change', function () {
+    var f = fileIn.files[0];
+    root.querySelector('[data-file-text]').textContent = f ? f.name : 'Pilih gambar atau PDF resit';
+    root.querySelector('[data-file-hint]').textContent = f ? 'Tekan untuk tukar fail' : 'Tangkap layar resit dari aplikasi bank pun boleh';
+    root.querySelector('.pk-file').classList.toggle('has-file', !!f);
+    clearErrors(fBayar);
   });
 
   fDaftar.addEventListener('change', syncPasangan);
+  fDaftar.addEventListener('input', function (e) {
+    if (e.target.getAttribute('aria-invalid')) {
+      e.target.removeAttribute('aria-invalid');
+      var er = document.getElementById(e.target.id + '-err');
+      if (er) er.hidden = true;
+    }
+  });
   syncPasangan();
 
   fDaftar.addEventListener('submit', function (e) {
@@ -66,7 +91,7 @@
 
   fBayar.addEventListener('submit', function (e) {
     e.preventDefault();
-    var file = document.getElementById('pk-resit').files[0];
+    var file = fileIn.files[0];
     if (!file) return fail(fBayar, 'Sila pilih gambar atau PDF resit.', 'pk-resit');
     busy(fBayar, true, 'Memuat naik...');
     prepare(file)
@@ -87,7 +112,8 @@
   });
 
   root.querySelector('[data-again]').addEventListener('click', function () {
-    document.getElementById('pk-resit').value = '';
+    fileIn.value = '';
+    fileIn.dispatchEvent(new Event('change'));
     show('bayar');
   });
 
@@ -95,7 +121,7 @@
     fail(fDaftar, 'Pendaftaran belum dibuka. Sila cuba sebentar lagi.');
     fDaftar.querySelector('.pk-go').disabled = true;
   } else if (state.ref && state.key) {
-    show(state.sent ? 'siap' : 'bayar'); // back again: take them straight to their step, past the poster
+    show(state.sent ? 'siap' : 'bayar', 'jump'); // back again: straight to their step, past the poster
   }
 
   // ---- helpers ----
@@ -104,10 +130,8 @@
     setAll('[data-ref]', state.ref || '');
     setAll('[data-jumlah]', state.jumlah ? 'RM' + state.jumlah : '');
     Array.prototype.forEach.call(root.querySelectorAll('.pk-step'), function (el) { el.hidden = el.dataset.for !== step; });
-    if (!quiet) {
-      var h = root.querySelector('.pk-step[data-for="' + step + '"] h2');
-      if (h) { h.focus({ preventScroll: true }); root.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-    }
+    var h = root.querySelector('.pk-step[data-for="' + step + '"] h2');
+    if (h) { h.focus({ preventScroll: true }); root.scrollIntoView({ behavior: quiet === 'jump' ? 'auto' : 'smooth', block: 'start' }); }
   }
   function syncPasangan() {
     var on = fDaftar.querySelector('input[name="pakej"]:checked').value === 'Pasangan';
@@ -122,17 +146,30 @@
     if (d.charAt(0) === '0') d = '6' + d;
     return /^601\d{8,9}$/.test(d);
   }
+  // A field's own problem shows under that field; anything else (network, closed) above the button.
   function fail(form, msg, focusId) {
-    var p = form.querySelector('.pk-error');
+    clearErrors(form);
+    var own = focusId && document.getElementById(focusId + '-err');
+    var p = own || form.querySelector('.pk-error');
     p.textContent = msg;
     p.hidden = false;
-    if (focusId) document.getElementById(focusId).focus();
+    if (focusId) {
+      var el = document.getElementById(focusId);
+      el.setAttribute('aria-invalid', 'true');
+      el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      el.focus({ preventScroll: true });
+      if (!own) p.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  function clearErrors(form) {
+    Array.prototype.forEach.call(form.querySelectorAll('.pk-error, .pk-field-error'), function (p) { p.hidden = true; });
+    Array.prototype.forEach.call(form.querySelectorAll('[aria-invalid]'), function (el) { el.removeAttribute('aria-invalid'); });
   }
   function busy(form, on, label) {
     var b = form.querySelector('.pk-go');
     b.disabled = on;
     b.textContent = label;
-    if (on) form.querySelector('.pk-error').hidden = true;
+    if (on) clearErrors(form);
   }
   function send(body) {
     // text/plain keeps this a simple request, which Apps Script answers without a preflight.

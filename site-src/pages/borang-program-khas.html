@@ -3,6 +3,7 @@
   <div class="wrap narrow">
     <h1 id="pg-title" class="visually-hidden">Daftar: Cara Membina Hubungan Cinta Kepada ALLAH, 21 Disember 2026</h1>
     <img class="pk-poster" src="/assets/img/program-khas-21dis-tall-720.webp" srcset="/assets/img/program-khas-21dis-tall-720.webp 720w, /assets/img/program-khas-21dis-tall-900.webp 900w" sizes="(max-width: 760px) 100vw, 480px" width="720" height="1280" fetchpriority="high" alt="Poster: Jemputan Spesial Majelis Dzikir As-Salam. Pengajian Spesial 2 jam bersama Syeikh Muhammad Syahrum Alfan: Cara Membina Hubungan Cinta Kepada ALLAH, Mula Dengan Mengenal-NYA. Sumbangan RM100 seorang atau RM150 pasangan suami isteri, disalurkan sebagai sedekah kepada anak-anak yatim. Sasaran kita 100 orang. Isnin, 21 Disember 2026, waktu akan dimaklumkan, secara Google Meet.">
+    <a class="btn btn-primary pk-jump" href="#pk">Daftar sekarang</a>
 
     <section class="pk-about" aria-labelledby="pk-about-title">
       <h2 id="pk-about-title">Butiran program</h2>
@@ -11,39 +12,42 @@
         <div><dt>Tarikh</dt><dd>Isnin, 21 Disember 2026</dd></div>
         <div><dt>Waktu</dt><dd>Akan dimaklumkan</dd></div>
         <div><dt>Secara</dt><dd>Google Meet (dalam talian)</dd></div>
-        <div><dt>Sumbangan</dt><dd>RM100 seorang, RM150 pasangan suami isteri. Disalurkan sebagai sedekah kepada anak-anak yatim.</dd></div>
+        <div><dt>Sumbangan</dt><dd>RM100 seorang, RM150 pasangan suami isteri. Boleh juga menaja seorang peserta lain (RM100). Disalurkan sebagai sedekah kepada anak-anak yatim.</dd></div>
+        <div><dt>Bonus</dt><dd>10 peserta bertuah akan menerima Talqin Dzikir percuma daripada Syeikh.</dd></div>
         <div><dt>Pertanyaan</dt><dd>Hubungi Aiman di <a href="https://wa.me/60137030155" target="_blank" rel="noopener">013-703 0155</a> (WhatsApp)</dd></div>
       </dl>
     </section>
 
-    <div class="pk-card" id="pk" data-step="daftar" aria-live="polite">
+    <div class="pk-card" id="pk" data-step="daftar">
       <!-- Step 1: register -->
       <form class="pk-step" data-for="daftar" id="pk-daftar" novalidate>
-        <h2 id="pk-form-title">Daftar</h2>
-        <p class="pk-steps">Langkah 1 daripada 2</p>
+        <h2 id="pk-form-title" tabindex="-1">Daftar</h2>
         <div class="pk-field">
           <label for="pk-nama">Nama penuh</label>
-          <input id="pk-nama" name="nama" type="text" autocomplete="name" maxlength="80" required>
+          <input id="pk-nama" name="nama" type="text" autocomplete="name" maxlength="80" required aria-describedby="pk-nama-err">
+          <p class="pk-field-error" id="pk-nama-err" hidden></p>
         </div>
         <div class="pk-field">
           <label for="pk-wa">No. WhatsApp</label>
-          <input id="pk-wa" name="wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="012 345 6789" maxlength="20" required>
-          <p class="pk-hint">Maklumat program dan link Google Meet akan dihantar ke nombor ini.</p>
+          <input id="pk-wa" name="wa" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required aria-describedby="pk-wa-hint pk-wa-err">
+          <p class="pk-hint" id="pk-wa-hint">Contoh: 012 345 6789. Maklumat program dan link Google Meet akan dihantar ke nombor ini.</p>
+          <p class="pk-field-error" id="pk-wa-err" hidden></p>
         </div>
         <fieldset class="pk-field">
-          <legend>Pilih</legend>
+          <legend>Pilih penyertaan</legend>
           <label class="pk-choice"><input type="radio" name="pakej" value="Seorang" required checked><span><b>Seorang</b><em>RM100</em></span></label>
           <label class="pk-choice"><input type="radio" name="pakej" value="Pasangan"><span><b>Pasangan Suami Isteri</b><em>RM150</em></span></label>
         </fieldset>
         <div class="pk-field" id="pk-pasangan-box" hidden>
           <label for="pk-pasangan">Nama pasangan</label>
-          <input id="pk-pasangan" name="pasangan" type="text" maxlength="80">
-          <p class="pk-hint">Satu nombor WhatsApp sudah cukup untuk berdua.</p>
+          <input id="pk-pasangan" name="pasangan" type="text" maxlength="80" aria-describedby="pk-pasangan-hint pk-pasangan-err">
+          <p class="pk-hint" id="pk-pasangan-hint">Satu nombor WhatsApp sudah cukup untuk berdua.</p>
+          <p class="pk-field-error" id="pk-pasangan-err" hidden></p>
         </div>
         <div class="pk-field">
           <label class="pk-choice pk-extra"><input type="checkbox" name="tajaan" value="1"><span><b>Taja seorang peserta<small>Pilihan. Bantu seorang lagi menyertai program ini.</small></b><em>+RM100</em></span></label>
         </div>
-        <p class="pk-total" aria-live="polite">Jumlah sumbangan <b data-total>RM100</b></p>
+        <p class="pk-total">Jumlah sumbangan <b data-total aria-live="polite">RM100</b></p>
         <div class="pk-trap" aria-hidden="true"><label for="pk-laman">Laman web</label><input id="pk-laman" name="laman" type="text" tabindex="-1" autocomplete="off"></div>
         <p class="pk-error" role="alert" hidden></p>
         <button class="btn btn-primary pk-go" type="submit">Daftar dan teruskan ke bayaran</button>
@@ -52,37 +56,44 @@
       <!-- Step 2: pay and send the receipt -->
       <form class="pk-step" data-for="bayar" id="pk-bayar" novalidate hidden>
         <h2 tabindex="-1">Bayar dan hantar resit</h2>
-        <p class="pk-steps">Langkah 2 daripada 2</p>
-        <p class="pk-ok">Pendaftaran diterima. No. rujukan anda: <b data-ref></b></p>
+        <p class="pk-ok">Pendaftaran diterima. No. rujukan anda <b data-ref></b></p>
         <div class="pk-pay">
-          <p class="pk-amount">Jumlah: <b data-jumlah></b></p>
-          <div class="pk-qr" hidden><img alt="DuitNow QR, Dzikir Assalam Worldwide" width="600" height="920"><p class="pk-hint">Imbas dengan aplikasi bank atau e-wallet. Bayar dari telefon ini? Simpan gambar QR, kemudian pilih gambar itu dalam aplikasi bank anda.</p><a class="pk-copy pk-save" data-qr-save download="DuitNow-QR-Dzikir-Assalam.webp">Simpan gambar QR</a></div>
+          <p class="pk-amount"><span>Jumlah perlu dibayar</span><b data-jumlah></b></p>
+          <p class="pk-how">Pilih satu cara: imbas QR atau pindahan bank.</p>
+          <div class="pk-qr" hidden>
+            <img alt="DuitNow QR, Dzikir Assalam Worldwide" width="600" height="920">
+            <p class="pk-hint">Bayar dari telefon ini? Simpan gambar QR, kemudian pilihnya dalam aplikasi bank anda.</p>
+            <a class="pk-btn2" data-qr-save download="DuitNow-QR-Dzikir-Assalam.webp">Simpan gambar QR</a>
+          </div>
           <dl class="pk-bank">
             <div><dt>Bank</dt><dd data-bank></dd></div>
             <div><dt>Nama akaun</dt><dd data-akaun></dd></div>
-            <div><dt>No. akaun</dt><dd><span data-nombor></span> <button class="pk-copy" type="button" data-copy>Salin</button></dd></div>
+            <div><dt>No. akaun</dt><dd><span data-nombor></span> <button class="pk-btn2" type="button" data-copy>Salin</button></dd></div>
           </dl>
           <p class="pk-hint">Tulis <b data-ref></b> pada rujukan pindahan jika boleh.</p>
         </div>
         <div class="pk-field">
-          <label for="pk-resit">Resit bayaran (gambar atau PDF)</label>
-          <input id="pk-resit" name="resit" type="file" accept="image/*,application/pdf" required>
+          <span class="pk-label" id="pk-resit-label">Resit bayaran</span>
+          <input class="pk-file-input" id="pk-resit" name="resit" type="file" accept="image/*,application/pdf" required aria-labelledby="pk-resit-label pk-file-text">
+          <label class="pk-file" for="pk-resit"><span id="pk-file-text" data-file-text>Pilih gambar atau PDF resit</span><small data-file-hint>Tangkap layar resit dari aplikasi bank pun boleh</small></label>
+          <p class="pk-field-error" id="pk-resit-err" hidden></p>
         </div>
         <p class="pk-error" role="alert" hidden></p>
         <button class="btn btn-primary pk-go" type="submit">Hantar resit</button>
-        <p class="pk-hint pk-later">Belum bayar lagi? Simpan halaman ini. Bila buka semula di telefon yang sama, anda akan terus ke langkah ini.</p>
+        <p class="pk-hint pk-later">Belum bayar lagi? Buka semula halaman ini di telefon yang sama dan anda akan terus ke langkah ini. Ada masalah? WhatsApp Aiman di <a href="https://wa.me/60137030155" target="_blank" rel="noopener">013-703 0155</a>.</p>
       </form>
 
       <!-- Done -->
-      <div class="pk-step" data-for="siap" hidden>
+      <div class="pk-step pk-done" data-for="siap" hidden>
+        <svg class="pk-tick" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path d="M14 24.5l7 7 13-14"/></svg>
         <h2 tabindex="-1">Terima kasih</h2>
-        <p class="pk-ok">Resit untuk <b data-ref></b> telah diterima. Pihak kami akan menyemak bayaran anda.</p>
-        <p>Link Google Meet dan waktu program akan dimaklumkan melalui WhatsApp.</p>
-        <p class="pk-hint pk-group-note" data-group-note hidden>Admin akan meluluskan permintaan anda untuk menyertai group.</p>
-        <div class="actions"><a class="btn btn-primary" data-group target="_blank" rel="noopener" href="https://wa.me/60137030155">Hubungi kami di WhatsApp</a></div>
-        <p class="pk-hint"><button class="pk-link" type="button" data-again>Hantar resit lain</button></p>
+        <p class="pk-recap">No. rujukan <b data-ref></b><span aria-hidden="true"> · </span><b data-jumlah></b></p>
+        <p>Resit anda telah diterima. Kami akan menyemak bayaran anda. Link Google Meet dan waktu program akan dimaklumkan melalui WhatsApp.</p>
+        <p class="pk-group-note" data-group-note hidden>Sertai group program di bawah. Admin akan meluluskan permintaan anda.</p>
+        <div class="actions"><a class="btn btn-primary pk-go" data-group target="_blank" rel="noopener" href="https://wa.me/60137030155">Hubungi kami di WhatsApp</a></div>
+        <button class="pk-btn2 pk-again" type="button" data-again>Hantar resit lain</button>
       </div>
     </div>
   </div>
 </section>
-<script src="/assets/js/borang-pk-v4.js" defer></script>
+<script src="/assets/js/borang-pk-v5.js" defer></script>
