@@ -84,16 +84,18 @@
 
       <!-- Done -->
       <div class="pk-step pk-done" data-for="siap" hidden>
-        <svg class="pk-tick" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path d="M14 24.5l7 7 13-14"/></svg>
-        <h2 tabindex="-1">Terima kasih</h2>
-        <p class="pk-recap">No. rujukan <b data-ref></b><span aria-hidden="true"> · </span><b data-jumlah></b></p>
-        <p>Resit anda telah diterima. Kami akan menyemak bayaran anda. Link Google Meet dan waktu program akan dimaklumkan melalui WhatsApp.</p>
-        <p class="pk-group-note" data-group-note hidden>Sertai group program di bawah. Admin akan meluluskan permintaan anda.</p>
-        <div class="actions"><a class="btn btn-primary pk-go" data-group target="_blank" rel="noopener" href="https://wa.me/60137030155"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-group-text>Hubungi kami di WhatsApp</span></a></div>
-        <button class="btn btn-secondary pk-again pk-another" type="button" data-another>Daftar peserta lain</button>
-        <button class="pk-btn2 pk-again" type="button" data-again>Hantar resit lain</button>
+        <p class="pk-received"><svg aria-hidden="true"><use href="#i-check"/></svg><span>Resit diterima <b data-ref></b><span aria-hidden="true"> · </span><b data-jumlah></b></span></p>
+        <h2 tabindex="-1" data-join-title>Langkah terakhir: sertai WhatsApp Group</h2>
+        <p class="pk-join-why" data-join-why>Pendaftaran anda belum lengkap sehingga anda menyertai group ini. Jangan terlepas link Google Meet dan waktu program.</p>
+        <a class="pk-join" data-group target="_blank" rel="noopener" href="https://wa.me/60137030155"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-group-text>Hubungi kami di WhatsApp</span><svg class="pk-join-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <p class="pk-join-note" data-group-note hidden>Selepas tekan, pilih <b>Request to join</b> (atau <b>Minta untuk sertai</b>). Admin akan meluluskan permintaan anda.</p>
+        <p class="pk-done-text">Kami akan menyemak bayaran anda. Simpan No. rujukan di atas untuk sebarang pertanyaan.</p>
+        <div class="pk-more">
+          <button class="pk-btn2" type="button" data-another>Daftar peserta lain</button>
+          <button class="pk-btn2" type="button" data-again>Hantar resit lain</button>
+        </div>
       </div>
     </div>
   </div>
 </section>
-<script src="/assets/js/borang-pk-v9.js" defer></script>
+<script src="/assets/js/borang-pk-v10.js" defer></script>

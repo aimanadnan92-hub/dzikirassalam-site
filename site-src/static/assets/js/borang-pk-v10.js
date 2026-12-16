@@ -31,8 +31,12 @@
   if (cfg.groupUrl) {
     var g = root.querySelector('[data-group]');
     g.href = cfg.groupUrl;
-    g.querySelector('[data-group-text]').textContent = 'Sertai WhatsApp Group program';
+    g.querySelector('[data-group-text]').textContent = 'Sertai group sekarang';
     root.querySelector('[data-group-note]').hidden = false;
+  } else {
+    // No group link yet: a plain thank-you with a way to reach us, not a step they cannot take.
+    root.querySelector('[data-join-title]').textContent = 'Terima kasih';
+    root.querySelector('[data-join-why]').hidden = true;
   }
 
   root.querySelector('[data-copy]').addEventListener('click', function (e) {
@@ -153,6 +157,8 @@
     fDaftar.querySelector('.pk-go').disabled = true;
   } else if (state.ref && state.key) {
     show(state.sent ? 'siap' : 'bayar', 'jump'); // back again: straight to their step, past the poster
+    // The poster loads after this runs and pushes the card down: land on it again once the page settles.
+    window.addEventListener('load', function () { root.scrollIntoView({ block: 'start' }); });
   }
 
   // ---- helpers ----
