@@ -744,3 +744,4 @@ details.pk-about[open] > summary svg { transform: rotate(180deg); }
 details.pk-about > summary:focus-visible { outline: 2px solid var(--gold-edge); outline-offset: 2px; border-radius: var(--r); }
 details.pk-about .pk-facts { margin: 0; padding: 0 18px 18px; }
 @media (prefers-reduced-motion: reduce) { details.pk-about > summary svg { transition: none; } }
+.pk-another { margin-top: 12px; }

@@ -128,6 +128,20 @@
     show('bayar');
   });
 
+  // Register someone else from the same phone: a fresh form, this one's record stays in the sheet.
+  root.querySelector('[data-another]').addEventListener('click', function () {
+    state = {};
+    pending = null;
+    upload = null;
+    try { localStorage.removeItem(SAVE); } catch (e) {}
+    fDaftar.reset();
+    fileIn.value = '';
+    fileIn.dispatchEvent(new Event('change'));
+    clearErrors(fDaftar);
+    syncPasangan();
+    show('daftar');
+  });
+
   // Wake the Apps Script up before it is needed: a cold start is most of the wait.
   warm();
   root.addEventListener('focusin', warm);
