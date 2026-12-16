@@ -24,13 +24,12 @@
         <h2 id="pk-form-title" tabindex="-1">Daftar</h2>
         <div class="pk-field">
           <label for="pk-nama">Nama penuh</label>
-          <input id="pk-nama" name="nama" type="text" autocomplete="name" maxlength="80" required aria-describedby="pk-nama-err">
+          <input id="pk-nama" name="nama" type="text" autocomplete="name" maxlength="80" required placeholder="Contoh: Fulan bin Fulan" aria-describedby="pk-nama-err">
           <p class="pk-field-error" id="pk-nama-err" hidden></p>
         </div>
         <div class="pk-field">
           <label for="pk-wa">No. WhatsApp</label>
-          <input id="pk-wa" name="wa" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required aria-describedby="pk-wa-hint pk-wa-err">
-          <p class="pk-hint" id="pk-wa-hint">Contoh: 012 345 6789. Maklumat program dan link Google Meet akan dihantar ke nombor ini.</p>
+          <input id="pk-wa" name="wa" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required placeholder="Contoh: 0123456789" aria-describedby="pk-wa-err">
           <p class="pk-field-error" id="pk-wa-err" hidden></p>
         </div>
         <fieldset class="pk-field">
@@ -40,12 +39,12 @@
         </fieldset>
         <div class="pk-field" id="pk-pasangan-box" hidden>
           <label for="pk-pasangan">Nama pasangan</label>
-          <input id="pk-pasangan" name="pasangan" type="text" maxlength="80" aria-describedby="pk-pasangan-hint pk-pasangan-err">
+          <input id="pk-pasangan" name="pasangan" type="text" maxlength="80" placeholder="Contoh: Fulanah binti Fulan" aria-describedby="pk-pasangan-hint pk-pasangan-err">
           <p class="pk-hint" id="pk-pasangan-hint">Satu nombor WhatsApp sudah cukup untuk berdua.</p>
           <p class="pk-field-error" id="pk-pasangan-err" hidden></p>
         </div>
         <div class="pk-field">
-          <label class="pk-choice pk-extra"><input type="checkbox" name="tajaan" value="1"><span><b>Taja seorang peserta<small>Pilihan. Bantu seorang lagi menyertai program ini.</small></b><em>+RM100</em></span></label>
+          <label class="pk-choice pk-extra"><input type="checkbox" name="tajaan" value="1"><span><b>Taja seorang peserta</b><em>+RM100</em><small>Pilihan. Bantu seorang lagi menyertai program ini.</small></span></label>
         </div>
         <p class="pk-total">Jumlah sumbangan <b data-total aria-live="polite">RM100</b></p>
         <div class="pk-trap" aria-hidden="true"><label for="pk-laman">Laman web</label><input id="pk-laman" name="laman" type="text" tabindex="-1" autocomplete="off"></div>
@@ -97,4 +96,4 @@
     </div>
   </div>
 </section>
-<script src="/assets/js/borang-pk-v8.js" defer></script>
+<script src="/assets/js/borang-pk-v9.js" defer></script>
