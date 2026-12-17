@@ -105,7 +105,7 @@ countries, devices. Custom events (clicks, not completed bookings):
 | `cta_whatsapp_click` | any other WhatsApp link (questions, Talqin, Majelis, team numbers) |
 | `cta_tiktok_shop` | Air Dzikir on TikTok @rawatanassalam2 |
 | `cta_sedekah_chip` | CHIP sedekah payment links |
-| `cta_email`, `outbound_click` | email, YouTube, Linktree, map |
+| `cta_email`, `outbound_click` | email, YouTube, our link page (bio.dzikirassalam.com), map |
 | `js_error` | a script error in the site's own files (message, file, line) |
 
 Each event carries `location` (which button, e.g. `hero`, `dock`, `footer`), `page` and `lang`.

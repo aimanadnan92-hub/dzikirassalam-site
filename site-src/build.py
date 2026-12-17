@@ -138,7 +138,7 @@ ICONS = '''<svg width="0" height="0" style="position:absolute" aria-hidden="true
   <symbol id="i-laptop" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19.5h20"/></g></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.3 5 7.7 4.5 3 4.8v13.6c4.7-.3 7.3.2 9 1.6 1.7-1.4 4.3-1.9 9-1.6V4.8c-4.7-.3-7.3.2-9 1.7z"/><path d="M12 6.5V20"/></g></symbol>
   <symbol id="i-yt" viewBox="0 0 24 24"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6V8.4l6.3 3.6z"/></symbol>
-  <symbol id="i-lt" viewBox="0 0 24 24"><path fill="currentColor" d="M13.736 5.853l4.005-4.117 2.325 2.381-4.201 4.005h5.909v3.305h-5.937l4.229 4.108-2.325 2.334-5.741-5.769-5.741 5.769-2.325-2.325 4.229-4.108H2.226V8.122h5.909L3.934 4.117l2.325-2.381 4.005 4.117V0h3.472zm-3.472 10.306h3.472V24h-3.472z"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></g></symbol>
   <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/></g><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></symbol>
 </svg>'''
 
@@ -199,12 +199,14 @@ FOOTER_TEAM = [('Solah', '601140344764', '+60 11-4034 4764'),
                ('Anuar', '60169341909', '+60 16-934 1909'),
                ('Asma', '60162880503', '+60 16-288 0503')]
 YOUTUBE = 'https://www.youtube.com/@RawatanDzikirAs-Salam'
-LINKTREE = 'https://linktr.ee/DzikirAsSalam'
+BIO_PAGE = 'https://bio.dzikirassalam.com'  # our own page of every link (repo as-salam-bio); replaced Linktree on 18 Dec 2026
 MAP_URL = 'https://share.google/F146CzhuCYGCmyb7D'
 ADDRESS_LINES = '3000A, Jalan Sultan Azlan Shah,<br>Century Garden, 11700 Gelugor,<br>Pulau Pinang, Malaysia'
 # Confirmed channels only. No Instagram account exists yet (4 Oct 2026); when it does, add
-# ('Instagram', 'ig', 'https://www.instagram.com/<handle>') here: the i-ig icon is already defined.
-SOCIALS = [('TikTok', 'tt', TIKTOK), ('YouTube', 'yt', YOUTUBE), ('Linktree', 'lt', LINKTREE)]
+# ('Instagram', 'Instagram', 'ig', 'https://www.instagram.com/<handle>') here: the i-ig icon is already defined.
+# (BM label, EN label, icon, address). The last one is our own link page, so it stays last.
+SOCIALS = [('TikTok', 'TikTok', 'tt', TIKTOK), ('YouTube', 'YouTube', 'yt', YOUTUBE),
+           ('Semua Pautan', 'All links', 'link', BIO_PAGE)]
 # (href, footer label, BM title, EN title)
 POLICIES = [('/privacy/', 'Privacy / Notis Privasi', 'Notis Privasi', 'Privacy Notice'),
             ('/refund-policy/', 'Refund Policy / Polisi Bayaran Balik', 'Polisi Pembatalan &amp; Bayaran Balik', 'Cancellation &amp; Refund Policy'),
@@ -244,8 +246,11 @@ def footer():
         foot_contact('mailto:admin@dzikirassalam.com', 'mail', 'admin@dzikirassalam.com', bi('Pertanyaan bertulis', 'Written enquiries'), 'is-alt is-split', ext=False),
         foot_contact(MAP_URL, 'pin', ADDRESS_LINES, bi('Rawatan bersemuka melalui temujanji sahaja', 'In-person treatment by appointment only'), 'is-alt is-address'),
     ])
-    socials = ''.join(f'<li><a href="{url}"{EXT}>{icon(ic, "sc-ic sc-" + ic)}<span>{name}</span>{CHEV_R}</a></li>' for name, ic, url in SOCIALS)
-    mini = ''.join(f'<a href="{url}"{EXT} aria-label="{name}">{icon(ic, "sc-ic sc-" + ic)}</a>' for name, ic, url in SOCIALS)
+    # A name that is the same in both languages is written once; the icon-only row reads "BM / EN".
+    socials = ''.join(f'<li><a href="{url}"{EXT}>{icon(ic, "sc-ic sc-" + ic)}<span>{ms if ms == en else bi(ms, en)}</span>{CHEV_R}</a></li>'
+                      for ms, en, ic, url in SOCIALS)
+    mini = ''.join(f'<a href="{url}"{EXT} aria-label="{ms if ms == en else ms + " / " + en}">{icon(ic, "sc-ic sc-" + ic)}</a>'
+                   for ms, en, ic, url in SOCIALS)
     legal = ''.join(f'<a href="{href}">{label}</a>' for href, label, _, _ in POLICIES)
     facts = ''.join(f'<li>{icon(ic)}<span>{bi(ms, en)}</span></li>' for ic, ms, en in (
         ('leaf', 'Sejak 2015', 'Since 2015'),
@@ -331,7 +336,7 @@ JSONLD = '''<script type="application/ld+json">
     { "@type": "Offer", "name": "Rawatan Dzikir Terapi (1 sesi)", "price": "150", "priceCurrency": "MYR" },
     { "@type": "Offer", "name": "Pakej 3 Sesi Rawatan Dzikir Terapi", "price": "399", "priceCurrency": "MYR" }
   ],
-  "sameAs": ["https://www.tiktok.com/@rawatan.assalam", "https://www.tiktok.com/@rawatanassalam2", "https://www.youtube.com/@RawatanDzikirAs-Salam", "https://linktr.ee/DzikirAsSalam"]
+  "sameAs": ["https://www.tiktok.com/@rawatan.assalam", "https://www.tiktok.com/@rawatanassalam2", "https://www.youtube.com/@RawatanDzikirAs-Salam", "https://bio.dzikirassalam.com"]
 }
 </script>'''
 
