@@ -526,7 +526,7 @@ html:not([data-live="live"]) .when-live, html[data-live="live"] .when-off { disp
 .sc-ic { width: 19px; height: 19px; flex: none; }
 .sc-tt { color: var(--ink); }
 .sc-yt { color: #e00; }
-.sc-lt { color: #1f9a48; }
+.sc-link { color: var(--gold-t); }
 .sc-ig { color: #c13584; }
 .foot-social a { gap: 14px; }
 @media (hover: hover) and (pointer: fine) {

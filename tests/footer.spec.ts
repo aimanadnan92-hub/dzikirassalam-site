@@ -46,8 +46,10 @@ test('footer social channels are the confirmed ones only, and no page names the 
     const html = await page.content();
     expect(html, `${path}: Facebook link`).not.toMatch(/facebook\.com/i);
     expect(html, `${path}: old spellings`).not.toMatch(/\b(Soleh|Asmae|Sodakoh)\b/);
+    // Linktree was replaced by our own link page, bio.dzikirassalam.com (18 Dec 2026).
+    expect(html, `${path}: Linktree link`).not.toMatch(/linktr\.ee/i);
     const hosts = await page.locator('.foot-social a').evaluateAll((as) => as.map((a) => new URL((a as HTMLAnchorElement).href).hostname));
-    expect(hosts).toEqual(['www.tiktok.com', 'www.youtube.com', 'linktr.ee']);
+    expect(hosts).toEqual(['www.tiktok.com', 'www.youtube.com', 'bio.dzikirassalam.com']);
   }
 });
 
